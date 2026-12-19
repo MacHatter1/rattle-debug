@@ -1,0 +1,4 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# Intentionally false. Keep this fixture out of wildcard builds.
+rattle_library(name = "bad", tags = ["manual"])

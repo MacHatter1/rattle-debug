@@ -1,0 +1,8 @@
+// Increment only below the upper bound.
+#[total]
+pub fn bump(value: u8) -> u8
+    requires { value < 255 }
+    ensures { result ≡ value + 1 }
+{
+    value + 1
+}

@@ -1,0 +1,21 @@
+{
+  "name": "rattle-debug",
+  "version": "0.1.0",
+  "description": "Inspect Rattle proof obligations, scoped assumptions and compiler counterexamples offline.",
+  "license": "MIT",
+  "main": "lib/diagnostics.js",
+  "bin": { "rattle-debug": "bin/rattle-debug.js" },
+  "engines": { "node": ">=22.12.0" },
+  "keywords": ["rattle", "antt", "formal-verification", "counterexample", "proof"],
+  "files": ["assets", "bin", "examples", "index.html", "lib", "docs"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node --test test/browser.cjs",
+    "examples": "node scripts/examples.js",
+    "check:examples": "node scripts/examples.js --check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

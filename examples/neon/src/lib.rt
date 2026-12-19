@@ -1,0 +1,6 @@
+#[total]
+pub fn neon_fixed(signal: u8) -> u8
+    ensures { result ≡ cond (ltb 224 signal) 224 signal }
+{
+    if signal > 224 { 0 } else { signal }
+}

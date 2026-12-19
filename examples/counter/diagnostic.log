@@ -1,0 +1,64 @@
+Checking contracts of counter
+Checking theorem of counter
+error: `nudge` has goals that its tactic doesn't prove
+ --> /tmp/tmp.Br8xpxuACG/counter/src/lib.rt:3:1
+  |
+3 | pub fn nudge(value: u8, amount: u8, rising: bool) -> u8
+  | ^
+      this-call : ThisCall
+      args : { value : ℕ; amount : ℕ; rising : Bool; }
+      ranges : { value : args.value < (2 ^ 8); amount : args.amount < (2 ^ 8); }
+      if-rising : { is : args.rising ≡ true; }
+    goal overflow_add-result, line 7 : (args.value + args.amount) < (2 ^ 8)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.value known.args.amount) (Prim.Native.Nat.◌^◌ 2 8)`, at `known.args.value`
+      -- = `255`, `known.args.amount` = `1`, `known.args.rising` = `std.Bool.true`
+      -- no longer known: if-rising
+      if-rising : { is : args.rising ≡ false; }
+    goal overflow_sub-result, line 9 : args.amount ≤ args.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.amount known.args.value`, at `known.args.amount` = `1`, `known.args.value` = `0`, `known.args.rising` = `std.Bool.false`
+      -- no longer known: if-rising
+      if-rising : { value : ℕ; branch :
+      | inl way
+        if-rising : { is : args.rising ≡ true; }
+        value-is : if-rising.value ≡ args.value + args.amount
+      | inr way
+        if-rising : { is : args.rising ≡ false; }
+        value-is : if-rising.value ≡ args.value - args.amount
+      }
+      ranges-if-rising : { value : if-rising.value < (2 ^ 8); }
+    goal returns, line 10 : ⟦result ≤ 224⟧ where result = if-rising.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.counter.contracts.nudge-ensures-as-written {𝓁} record {} known.this-call known.args.value known.args.amount known.args.rising known.if-rising.value`
+      -- at `known.if-rising.value` = `225`, `known.args.value` = `225`, `known.args.rising` = `std.Bool.true`, `known.args.amount` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.counter.crate.needs use nudge-overflow_add-result-goal
+      pub nudge-overflow_add-result {𝓁} : nudge-overflow_add-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      nudge-overflow_add-result known = grind_qf
+
+error: `row` has goals that its tactic doesn't prove
+  --> /tmp/tmp.Br8xpxuACG/counter/src/lib.rt:14:1
+   |
+14 | pub fn row(index: u8, width: u8) -> u8 {
+   | ^
+      this-call : ThisCall
+      args : { index : ℕ; width : ℕ; }
+      ranges : { index : args.index < (2 ^ 8); width : args.width < (2 ^ 8); }
+    goal nonzero_div-result, line 15 : 0 < args.width
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ 0 known.args.width`, at `known.args.width` = `0`, `known.args.index` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.counter.crate.needs use row-nonzero_div-result-goal
+      pub row-nonzero_div-result {𝓁} : row-nonzero_div-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      row-nonzero_div-result known = grind_qf
+
+found 2 errors

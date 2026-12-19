@@ -1,0 +1,37 @@
+Checking contracts of image_kernels
+Checking theorem of image_kernels
+error: `duotone` has goals that its tactic doesn't prove
+  --> /tmp/tmp.r8W0fjEOVT/alpha/src/lib.rt:95:1
+   |
+95 | pub fn duotone(
+   | ^
+      this-call : ThisCall
+      args : { pixel : TupleOf (cons ℕ (cons ℕ (cons ℕ (cons ℕ nil)))); low : TupleOf (cons ℕ (cons ℕ (cons ℕ nil))); high : TupleOf (cons ℕ (cons ℕ (cons ℕ nil))); up : ℕ; down : ℕ; strength : ℕ; }
+      ranges : { pixel-field-0 : args.pixel.0 < (2 ^ 8); pixel-field-1 : args.pixel.1 < (2 ^ 8); pixel-field-2 : args.pixel.2 < (2 ^ 8); pixel-field-3 : args.pixel.3 < (2 ^ 8); low-field-0 : args.low.0 < (2 ^ 8); low-field-1 : args.low.1 < (2 ^ 8); low-field-2 : args.low.2 < (2 ^ 8); high-field-0 : args.high.0 < (2 ^ 8); high-field-1 : args.high.1 < (2 ^ 8); high-field-2 : args.high.2 < (2 ^ 8); up : args.up < (2 ^ 8); down : args.down < (2 ^ 8); strength : args.strength < (2 ^ 8); }
+      adjust-r : { result : ℕ; ensures : { value : ⟦result ≡ specs.adjusted x up down⟧ where x = args.pixel.0, up = args.up, down = args.down, result = adjust-r.result; }; range : adjust-r.result < (2 ^ 8); }
+      adjust-g : { result : ℕ; ensures : { value : ⟦result ≡ specs.adjusted x up down⟧ where x = args.pixel.1, up = args.up, down = args.down, result = adjust-g.result; }; range : adjust-g.result < (2 ^ 8); }
+      adjust-b : { result : ℕ; ensures : { value : ⟦result ≡ specs.adjusted x up down⟧ where x = args.pixel.2, up = args.up, down = args.down, result = adjust-b.result; }; range : adjust-b.result < (2 ^ 8); }
+      luma-y : { result : ℕ; ensures : { value : ⟦result ≡ (77 * r + 150 * g + 29 * b + 128) / 256⟧ where r = adjust-r.result, g = adjust-g.result, b = adjust-b.result, result = luma-y.result; }; range : luma-y.result < (2 ^ 8); }
+      mix-red : { result : ℕ; ensures : { value : ⟦result ≡ ((255 - weight) * a + weight * b + 127) / 255⟧ where a = args.low.0, b = args.high.0, weight = luma-y.result, result = mix-red.result; }; range : mix-red.result < (2 ^ 8); }
+      mix-green : { result : ℕ; ensures : { value : ⟦result ≡ ((255 - weight) * a + weight * b + 127) / 255⟧ where a = args.low.1, b = args.high.1, weight = luma-y.result, result = mix-green.result; }; range : mix-green.result < (2 ^ 8); }
+      mix-blue : { result : ℕ; ensures : { value : ⟦result ≡ ((255 - weight) * a + weight * b + 127) / 255⟧ where a = args.low.2, b = args.high.2, weight = luma-y.result, result = mix-blue.result; }; range : mix-blue.result < (2 ^ 8); }
+      mix : { result : ℕ; ensures : { value : ⟦result ≡ ((255 - weight) * a + weight * b + 127) / 255⟧ where a = args.pixel.0, b = mix-red.result, weight = args.strength, result = mix.result; }; range : mix.result < (2 ^ 8); }
+      mix-2 : { result : ℕ; ensures : { value : ⟦result ≡ ((255 - weight) * a + weight * b + 127) / 255⟧ where a = args.pixel.1, b = mix-green.result, weight = args.strength, result = mix-2.result; }; range : mix-2.result < (2 ^ 8); }
+      mix-3 : { result : ℕ; ensures : { value : ⟦result ≡ ((255 - weight) * a + weight * b + 127) / 255⟧ where a = args.pixel.2, b = mix-blue.result, weight = args.strength, result = mix-3.result; }; range : mix-3.result < (2 ^ 8); }
+    goal returns, line 117 : ⟦result ≡ specs.duotone pixel low high up down strength⟧ where pixel = args.pixel, low = args.low, high = args.high, up = args.up, down = args.down, strength = args.strength, result = { 0 = mix.result; 1 = mix-2.result; 2 = mix-3.result; 3 = 255; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.image_kernels.contracts.duotone-ensures-as-written {𝓁} record {} known.this-call known.args.pixel known.args.low known.args.high known.args.up known.args.down known.args.strength (known.mix.result, known.mix-2.result, known.mix-3.result, 255)`
+      -- at `known.mix.result` = `0`, `known.mix-2.result` = `0`, `known.mix-3.result` = `0`, `known.args.strength` = `0`, `known.args.pixel.0` = `0`, `Prim.Native.Nat.◌*◌ (Prim.Native.Nat.◌-◌ 255 known.args.strength) known.args.pixel.0`
+      -- = `0`, `known.args.up` = `0`, `Prim.Native.Nat.min 255 (Prim.Native.Nat.◌+◌ known.args.pixel.0 known.args.up)` = `0`, `known.args.down` = `0`
+      -- `Prim.Native.Nat.◌-◌ (Prim.Native.Nat.min 255 (Prim.Native.Nat.◌+◌ known.args.pixel.0 known.args.up)) known.args.down` = `0`, `known.args.pixel.1` = `0`
+      -- `Prim.Native.Nat.min 255 (Prim.Native.Nat.◌+◌ known.args.pixel.1 known.args.up)` = `0`, and 74 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.image_kernels.crate.needs use duotone-returns-goal
+      pub duotone-returns {𝓁} : duotone-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      duotone-returns known = grind_qf
+
+found 1 error

@@ -1,0 +1,50 @@
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+INFO: Invocation ID: 6a79ac09-8264-4359-a073-836626a0de74
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //controls/bad:bad (5 packages loaded, 6 targets configured)
+Analyzing: target //controls/bad:bad (5 packages loaded, 6 targets configured)
+
+INFO: Analyzed target //controls/bad:bad (168 packages loaded, 6992 targets configured).
+[6 / 22] [Prepa] Running the bodies step of //controls/bad:bad ... (2 actions, 0 running)
+ERROR: /opt/verify/controls/bad/BUILD.bazel:4:15: Checking the theorem of //controls/bad:bad failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //controls/bad:bad) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name bad --output bazel-out/k8-fastbuild/bin/controls/bad/bad.theorem --threads 12 --logic-hashes ... (remaining 95 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `neon_fixed` has goals that its tactic doesn't prove
+ --> controls/bad/src/lib.rt:2:1
+  |
+2 | pub fn neon_fixed(signal: u8) -> u8
+  | ^
+      this-call : ThisCall
+      args : { signal : ℕ; }
+      ranges : { signal : args.signal < (2 ^ 8); }
+      if-signal-gt224 : { value : ℕ; branch :
+      | inl way
+        if-signal-gt224 : { is : 224 < args.signal; }
+        value-is : if-signal-gt224.value ≡ 0
+      | inr way
+        if-signal-gt224 : { is : args.signal ≤ 224; }
+        value-is : if-signal-gt224.value ≡ args.signal
+      }
+      ranges-if-signal-gt224 : { value : if-signal-gt224.value < (2 ^ 8); }
+    goal returns, line 5 : ⟦result ≡ cond (ltb 224 signal) 224 signal⟧ where signal = args.signal, result = if-signal-gt224.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.bad.contracts.neon_fixed-ensures-as-written {𝓁} record {} known.this-call known.args.signal known.if-signal-gt224.value`
+      -- at `std.Bool.cond (native.Bool.ltb 224 known.args.signal) 224 known.args.signal` = `224`, `known.if-signal-gt224.value` = `0`, `known.args.signal` = `226`
+      -- `Prim.Native.Nat.compare 225 known.args.signal` = `Prim.Native.Nat.lt`, `native.Bool.ltb 224 known.args.signal` = `std.Bool.true`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.bad.crate.needs use neon_fixed-returns-goal
+      pub neon_fixed-returns {𝓁} : neon_fixed-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      neon_fixed-returns known = grind_qf
+
+found 1 error
+Target //controls/bad:bad failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 58.148s, Critical Path: 30.61s
+INFO: 8 processes: 12 action cache hit, 2 internal, 6 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

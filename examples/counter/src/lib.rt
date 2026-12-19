@@ -1,0 +1,16 @@
+// Both branches fit only for part of the input domain.
+#[total]
+pub fn nudge(value: u8, amount: u8, rising: bool) -> u8
+    ensures { result ≤ 224 }
+{
+    if rising {
+        value + amount
+    } else {
+        value - amount
+    }
+}
+
+#[total]
+pub fn row(index: u8, width: u8) -> u8 {
+    index / width
+}

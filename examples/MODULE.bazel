@@ -1,0 +1,2 @@
+module(name = "rattle_debug_captures")
+bazel_dep(name = "rattle")

@@ -69,3 +69,7 @@ DEBUG_BROWSER=webkit npm run test:browser
 Tests cover the parser, the CLI, offline HTML export, keyboard and touch interactions, source mismatch handling, browser imports, JSON downloads, narrow layouts and automated accessibility checks. Regenerate the embedded examples with `npm run examples` after replacing a capture.
 
 [MIT license](LICENSE). Example directories preserve their source credits.
+
+---
+
+[Three-step tour](https://machatter1.github.io/rattle-arcade/guide/#debug/1) · [Rattle Field Guide](https://machatter1.github.io/rattle-arcade/guide/) · [Related project · Boomslang (Rattle Lens)](https://github.com/MacHatter1/rattle-lens)
